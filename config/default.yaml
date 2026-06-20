@@ -1,0 +1,29 @@
+# Default FNCS-Agent settings
+project: fnxs-agent
+version: "0.1.0"
+
+fortnite_settings:
+  window_mode: Fullscreen
+  resolution: "1920x1080"
+  vsync: true
+  frame_rate_limit: 60
+  rendering_mode: "Performance - Lower Graphical Fidelity"
+  view_distance: Epic
+  hud_scale: 125
+  x_axis_sensitivity: 3.8
+
+training:
+  default_algorithm: dqn
+  default_frame_stack: 4
+  checkpoint_interval: 50000
+  tensorboard_dir: checkpoints/tensorboard
+
+maps:
+  race:
+    code: "7340-6949-212"
+    config: config/skills/race.yaml
+    source: ScrimBrain
+  piece_control:
+    code: "2191-1425-4724"
+    config: config/skills/piece_control.yaml
+    source: ScrimBrain

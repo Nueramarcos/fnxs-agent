@@ -1,0 +1,33 @@
+# ScrimBrain Race Example — Milestone 0 replica
+name: race
+map_code: "7340-6949-212"
+description: >
+  Run to targets as fast as possible. Agent holds W and chooses yaw.
+  Reward when OCR detects SCORE text in HUD region.
+  Based on https://github.com/wkwan/ScrimBrain
+
+algorithm: dqn
+frame_stack: 4
+
+capture:
+  width: 1920
+  height: 1080
+  resize_factor: 8
+  monitor_index: 0
+
+actions:
+  type: discrete_yaw
+  hold_forward: true
+  forward_key: w
+  yaw_actions: 3
+
+reward:
+  type: ocr
+  crop: [415, 455, 975, 1115]
+  target_text: SCORE
+  match_threshold: 0.7
+  reward_value: 1.0
+
+episode:
+  max_steps: 5000
+  auto_requeue_interval: 10000

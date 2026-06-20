@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fnxs-agent"
+version = "0.1.0"
+description = "Screen-capture reinforcement learning framework for Fortnite FNCS skill training"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "gymnasium>=0.29.1,<1.1",
+    "stable-baselines3>=2.3.0,<2.5",
+    "numpy>=1.26.0",
+    "pillow>=10.2.0",
+    "opencv-python>=4.9.0",
+    "pyyaml>=6.0.1",
+    "pyautogui>=0.9.54",
+    "dxcam>=0.0.5",
+    "tensorboard>=2.16.0",
+]
+
+[project.scripts]
+fnxs = "fnxs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fnxs*"]
