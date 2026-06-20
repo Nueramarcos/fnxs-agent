@@ -2,10 +2,22 @@
 
 from __future__ import annotations
 
-try:
-    import vgamepad as vg
-except ImportError:
-    vg = None
+_vg = None
+
+
+def _get_vgamepad():
+    global _vg
+    if _vg is None:
+        try:
+            import vgamepad as vg
+            _vg = vg
+        except ImportError as e:
+            raise ImportError("vgamepad is required. Install with: pip install vgamepad") from e
+        except Exception as e:
+            raise RuntimeError(
+                "ViGEmBus driver not found. Run scripts/install-vigem.ps1 as Administrator, then reboot."
+            ) from e
+    return _vg
 
 
 class GamepadController:
@@ -24,8 +36,7 @@ class GamepadController:
     }
 
     def __init__(self):
-        if vg is None:
-            raise ImportError("vgamepad is required. Install with: pip install vgamepad")
+        vg = _get_vgamepad()
         self._pad = vg.VX360Gamepad()
 
     def set_look(self, yaw_idx: int = 1, pitch_idx: int = 0) -> None:

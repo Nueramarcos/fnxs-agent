@@ -95,6 +95,8 @@ Full details: [docs/ROADMAP.md](docs/ROADMAP.md)
 
 Full landscape: [docs/RESEARCH.md](docs/RESEARCH.md)
 
+**The research gap we are filling:** [docs/RESEARCH_GAP.md](docs/RESEARCH_GAP.md)
+
 ## Project Structure
 
 ```
